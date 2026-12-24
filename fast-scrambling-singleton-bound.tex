@@ -1,0 +1,662 @@
+\pdfgentounicode=1
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding=*,family=*}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fast scrambling near the quantum Singleton bound},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\syn}{\operatorname{syn}}
+\newcommand{\dfn}[1]{\leavevmode\phantomsection\label{def:#1}}
+\setlength{\emergencystretch}{2.5em}
+\pagestyle{plain}
+\makeatletter
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+
+\begin{document}
+
+\title{Fast scrambling near the quantum Singleton bound}
+\author{Yitzchak Shmalo}
+\thanks{\textit{Email address:} \texttt{yspennstate@gmail.com}}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{24 December 2026}
+\subjclass[2020]{81P45, 81P68, 81P70, 94B25}
+\keywords{fast scrambling, quantum circuits, decoupling, quantum error correction, quantum Singleton bound}
+
+\begin{abstract}
+We construct quantum circuits of logarithmic depth, with unrestricted connectivity and no auxiliary qubits, which hide information from large sets of outputs. If $R+2f<1$, there is a circuit on $n$ qubits such that every set of at most $fn$ outputs is independent of a message of $Rn$ qubits and of its reference, up to an exponentially small error, for every product state on the remaining inputs. The range $R+2f<1$ is optimal up to its boundary. For basis states on the remaining inputs, one layer of identical small rotations between two Clifford circuits gives two-sided completely positive bounds on every such marginal. Clifford circuits alone cannot do this for large $f$. The gates can be placed on a graph of bounded degree, logarithmic time is necessary at bounded interaction strength, and a conserved observable of sublinear locality rules out exponential accuracy.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Sekino and Susskind \cite{SS} asked how quickly a system with few-body interactions can spread information so thoroughly that every subsystem smaller than half of it is close to maximally entangled with the rest, and conjectured that the time is at least logarithmic in the number of degrees of freedom. The question comes from the information recovery problem of Hayden and Preskill \cite{HP}. Lashkari, Stanford, Hastings, Osborne and Hayden \cite{LSHOH} formulated scrambling as the indistinguishability, on every subsystem of at most a fixed fraction of the sites, of the states obtained from any two product initial states. Brown and Fawzi \cite{BF1,BF3} proved that random circuits of depth $O(\log^3 n)$ with random pairings decouple a constant fraction of the qubits from a constant fraction of the outputs, with inverse polynomial error, and asked whether depth $O(\log n)$ suffices \cite[Section~3]{BF1}.
+
+We do not treat random circuits. We show that a designed circuit of depth $O(\log n)$ can do more: a single circuit works for all product inputs at once, the error is exponentially small, and the observed fraction and the message rate go up to the limit imposed by the quantum Singleton bound \cite{KL,CC}. Throughout, \dfn{n}$n$ is the number of qubits, \dfn{R}$R\ge0$ and \dfn{f}$f>0$ satisfy
+\[
+ R+2f<1 ,
+\]
+and \dfn{k}$k=\lfloor Rn\rfloor$ input wires are designated in advance. A circuit is a unitary on exactly $n$ qubits, and each of its layers consists of disjoint one- and two-qubit gates with unrestricted connectivity. For a set \dfn{E}$E$ of output wires write \dfn{dE}$d_E=2^{|E|}$, and let $\norm{\cdot}_1$ be the trace norm and $\norm{\cdot}$ the operator norm. Constants may depend on the fixed parameters but not on $n$.
+
+\begin{theorem}[Product inputs]\label{thm:products}
+For all large $n$ there is a circuit of depth $O(\log n)$ and constants \dfn{zeta}$c,\zeta>0$ with the following property. Take as the message the designated wires together with any set of at most $\zeta n$ further wires. Give the message and a reference system any joint state, and put any product state on the remaining wires. Then for every set $E$ of at most $fn$ outputs, the reduced output state \dfn{rho}$\rho_{E,\mathrm{ref}}$ satisfies
+\begin{equation}\label{eq:prod}
+ \norm{\rho_{E,\mathrm{ref}}-d_E^{-1}I_E\otimes\rho_{\mathrm{ref}}}_1\le e^{-cn}.
+\end{equation}
+Instead of a product over single wires one may fix a partition of the wires into parts of size at most \dfn{g}$g$, for a fixed integer $g$, and allow on the non-message wires any state which is a product over the parts; the circuit may then depend on the partition. The estimate holds as well for convex mixtures of these preparations.
+\end{theorem}
+
+The circuit is chosen before the input states, the message positions among the further wires, and the observed set. Taking two product inputs and using the triangle inequality, the case $R=0$ gives the scrambling property of \cite{LSHOH} with error $2e^{-cn}$ for every fixed fraction below one half. For a pure product input it also gives that the entanglement entropy of every set $E$ of at most $fn$ qubits is $|E|-e^{-\Omega(n)}$ bits, by the continuity bound of Audenaert \cite{Aud}.
+
+The second theorem gives a stronger form of closeness for a restricted class of inputs.
+
+\begin{definition}\label{def:order}
+\dfn{V}Let $V$ be an isometry from a message space into $n$ qubits and $E$ a set of output qubits. Put
+\[
+ \cN_E(X)=\Tr_{E^c}(VXV^*),\qquad \cD_E(X)=\Tr(X)\,d_E^{-1}I_E .
+\]
+Write $\Phi\preceq\Psi$ when $\Psi-\Phi$ is completely positive. We say that $V$ satisfies the relative estimate on $E$ with error $\epsilon$ if
+\begin{equation}\label{eq:cp}
+ (1-\epsilon)\,\cD_E\preceq\cN_E\preceq(1+\epsilon)\,\cD_E .
+\end{equation}
+\end{definition}
+
+Equivalently, for every joint state of message and reference, the output on $E$ and the reference lies between $(1\pm\epsilon)\,d_E^{-1}I_E\otimes\rho_{\mathrm{ref}}$ in the order of positive operators.
+
+\begin{theorem}[Relative estimate]\label{thm:main}
+For all large $n$ there is a unitary $U$ on $n$ qubits of depth $O(\log n)$ and constants $c,\zeta>0$ with the following property. Take as the message the designated wires together with any set of at most $\zeta n$ further wires, and put every remaining wire in any computational basis state. The resulting isometry satisfies \eqref{eq:cp} with $\epsilon=e^{-cn}$ for every $E$ with $|E|\le fn$. One may take $U=C_2\,u^{\otimes n}C_1$, where $C_1$ and $C_2$ are Clifford circuits and $u$ is a rotation about the axis $(1,1,1)/\sqrt3$ through any sufficiently small fixed angle \dfn{theta}$\theta>0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:opt}
+For an erased set $E$ in Theorem~\ref{thm:main} there is a decoder on $E^c$ whose composition with the erasure is within diamond distance $2e^{-2cn}$ of the identity. For a message of $k'$ qubits in either theorem, an error below one in the trace norm estimate \eqref{eq:prod} forces $k'+2|E|\le n$. A circuit which satisfies the conclusion of either theorem with error below one for all sets of size $\lfloor fn\rfloor$ has depth at least $\log_2(\lfloor fn\rfloor+1)$.
+\end{corollary}
+
+The same inequality $k'+2|E|\le n$ is the quantum Singleton bound of Knill and Laflamme \cite{KL} and of Cerf and Cleve \cite{CC}, so the range $R+2f<1$ is optimal up to the boundary. Three further statements complete the picture. By Theorem~\ref{thm:bounded} the gates of both constructions can be placed on a fixed graph of bounded degree. By Theorem~\ref{thm:cost}, a circuit of Clifford gates cannot reach the whole range: at $R=0$ it cannot hide the inputs from all sets of more than about $0.331\,n$ outputs (Figure~\ref{fig:rate}), so non-Clifford gates are needed in linear number. By Theorem~\ref{thm:time}, logarithmic time is necessary under a bounded interaction strength at each site, and by Theorem~\ref{thm:conserve} a conserved observable of sublinear locality is incompatible with exponential accuracy on all product inputs.
+
+\subsection*{Relation to earlier work}
+Quantum error correcting codes near the Singleton bound are known for approximate recovery: Cr\'epeau, Gottesman and Smith \cite{CGS} correct nearly half adversarial errors over large alphabets, Bergamaschi, Golowich and Gunn \cite{BGG} reach the bound approximately with constant alphabet, and Bergamaschi \cite[Theorem~1.2]{B} gives qubit codes approaching it for erasures with efficient decoding. None of these is concerned with a low-depth encoder. We use an idea from \cite{B}, to suppress Pauli operators before a second encoding. Brown and Fawzi also showed that random circuits define good codes in polylogarithmic depth \cite{BF2}. Gullans, Krastanov, Huse, Jiang and Flammia \cite{GKHJF} study erasure codes from low-depth random circuits, Liu, Du, Liu and Ma \cite{LDLM} attain capacity for random erasures with one-dimensional circuits of logarithmic depth, and Anand, Gorokhovsky, Hritz and Sun \cite{AGHS} obtain exact stabiliser codes on the quantum Gilbert--Varshamov curve at depth $O(\log n)$ using random matchings. Strong unitary designs \cite{SMLBH,PBOM} describe how a random ensemble behaves under a bounded number of queries. The present statements concern one fixed circuit, every product input, and errors exponentially small in $n$.
+
+\subsection*{The idea}
+Both constructions rest on a single reversible linear map $G_0$ over the field with two elements, built from a few layers of random pairings and three sparse shears (Sections~\ref{sec:spread} and~\ref{sec:rank}). Among the Pauli operators on an observed set of $e$ qubits, at most $2^{(e+s_X-n)_++(e+s_Z-n)_++\eta n}$ pull back to operators whose $X$ part lies in a given set of $s_X$ input wires and whose $Z$ part lies in a given set of $s_Z$ wires, which is close to what counting dimensions forces; at the same time each of them acts on a linear number of inputs. Such a count converts into a trace norm bound once every Pauli operator is small on the inputs. For general product inputs this smallness comes from a fixed-size unitary applied to each block of a partition of the inputs (Section~\ref{sec:products}). For basis inputs it comes from a rotation between two Clifford circuits (Section~\ref{sec:pmd}), and it is strong enough to control the sum of the operator norms, which gives the relative estimate. Figure~\ref{fig:circuit} shows the second circuit. The symbols are listed in the table of notation at the end.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick,every node/.style={font=\small}]
+ \foreach \y in {3.2,2.9,1.9,1.6,1.3,1.0,0.0,-0.3} {\draw (0,\y)--(10.4,\y);}
+ \node[left] at (0,3.05) {$A$};
+ \node[left] at (0,1.45) {$D$};
+ \node[left] at (0,-0.15) {$B$};
+ \draw[fill=white] (0.9,2.75) rectangle (2.0,3.35); \node at (1.45,3.05) {$H^{\otimes t}$};
+ \draw[fill=white] (0.9,0.85) rectangle (3.4,2.05); \node[align=center] at (2.15,1.45) {encoder of\\Lemma~\ref{lem:pmd}};
+ \draw[fill=white] (4.3,-0.45) rectangle (5.6,3.35); \node at (4.95,1.45) {$u^{\otimes n}$};
+ \draw[fill=white] (6.5,-0.45) rectangle (8.9,3.35); \node at (7.7,1.45) {$G$};
+ \draw[dashed] (3.85,-0.8)--(3.85,3.7);
+ \draw[dashed] (6.05,-0.8)--(6.05,3.7);
+ \node at (2.15,3.75) {$C_1$};
+ \node at (4.95,3.75) {rotation};
+ \node at (7.7,3.75) {$C_2$};
+ \node[right] at (10.4,1.45) {output};
+\end{tikzpicture}
+\caption{The circuit of Theorem~\ref{thm:main}. The inputs are split into blocks $A$, $D$, $B$ of sizes $t$, $n-2t$, $t$, with the designated wires inside $D$. The first Clifford circuit applies Hadamard gates $H$ on $A$, the encoder of Lemma~\ref{lem:pmd} on $D$, and nothing on $B$. The second Clifford circuit is the reversible linear map $G$ of Lemma~\ref{lem:profiles}.}
+\label{fig:circuit}
+\end{figure}
+
+\section{Spreading binary vectors}\label{sec:spread}
+
+All binary maps below are over \dfn{F2}$\F$. We write $|v|$ for the \dfn{weight}Hamming weight of a vector, and logarithms without a subscript are natural. A reversible linear map $B$ acts on basis vectors by $\ket v\mapsto\ket{Bv}$, and conjugation by this unitary acts on the $X$ labels of Pauli operators by $B$ and on the $Z$ labels by \dfn{Binv}$B^{-\trans}$. Let \dfn{Pm}$\cP_m=\{I,X,Y,Z\}^{\otimes m}$, with phases omitted, and let \dfn{PE}$\cP(E)$ be the set of strings supported in $E$, including the identity. The weight of a Pauli string is the number of its nonidentity factors. A layer of invertible linear maps on disjoint pairs of wires costs a bounded number of layers of controlled-NOT gates.
+
+\begin{lemma}\label{lem:spread}
+For \dfn{tau}$0<\tau<1/2$ there exist \dfn{beta}$C,\beta>0$ with the following property. Let $B$ be the product of \dfn{T}$T=\lceil C\log n\rceil$ independent layers, each using a uniformly random matching of the $n$ wires with at most one idle wire, and independent uniform elements of $\mathrm{GL}(2,\F)$ on its pairs. For any list of at most $2^{\beta n}$ nonzero vectors, chosen independently of $B$, with probability $1-o(1)$,
+\[
+ \min\{|Bv|,|B^{-\trans}v|\}>\tau n\qquad\text{for every listed }v,
+\]
+and the bound on the probability is uniform in the list.
+\end{lemma}
+
+\begin{proof}
+Choose \dfn{s}$s$ with $\max(\tau,1/4)<s<1/2$. Given a current vector of weight \dfn{l}$l$, let \dfn{N}$N$ count the matched pairs of two active wires and let \dfn{iota}$\iota\in\{0,1\}$ indicate an active idle wire. The weight \dfn{lp}$l'$ after one layer satisfies
+\[
+ l'=l-N+Y,\qquad Y\mid(\iota,N)\sim\mathrm{Bin}(l-N-\iota,1/3),\qquad l/2\le l'\le 2l ,
+\]
+since a pair with one or two active wires receives one of the three nonzero values uniformly. For even $n$ we have $\E N=l(l-1)/(2(n-1))$ and $\iota=0$; for odd $n$, adding a dummy wire gives $\E N=l(l-1)/(2n)$ and $\E\iota=l/n$. Hence $\E(l'/l)=\frac43(1-l/(2n))+O(1/n)$ uniformly in $l$.
+
+Put \dfn{Lambda}$\Lambda=\log(l'/l)$. There is an absolute constant \dfn{Ac}$A$ such that for all real $v$,
+\begin{equation}\label{eq:mgf}
+ \E e^{v(\Lambda-\E\Lambda)}\le e^{Av^2/l},\qquad \E e^{v(l'-\E l')}\le e^{Alv^2}.
+\end{equation}
+To prove this, expose the partners of the successive remaining active wires, padding to $l$ steps, and then $l$ independent coins, the first $l-N-\iota$ of which give $Y$. Completions for two choices of one partner can be coupled by exchanging the partners on two edges. This changes $N$ by at most two and $\iota$ by at most one, so with the same coins it changes $l'$ by at most five and $\Lambda$ by at most $10/l$. Changing one coin changes $l'$ by at most one. Iterating Hoeffding's lemma \cite[inequality~(4.16)]{Hoeffding} over the steps gives \eqref{eq:mgf}.
+
+There is \dfn{delta0}$\delta_0>0$ with $\E\Lambda\ge\delta_0$ whenever $1\le l\le sn$ and $n$ is large. For $l\le n/4$, concavity of the logarithm gives $\Lambda\ge(\log2)\big(-2N/l+Y/(l-N)\big)$, and one uses $2\E N/l\le 1/4+o(1)$ and $\E[\iota/(l-N)]\le 2/n$. For $n/4<l\le sn$, Taylor's formula on $[1/2,2]$ gives
+\[
+ \E\Lambda\ge\log\E(l'/l)-2\operatorname{Var}(l'/l)\ge\log\big(\tfrac43(1-s/2)\big)-o(1)>0 .
+\]
+For $l\ge sn$, the increasing function $x\mapsto\frac43x(1-x/2)$ maps $s$ strictly above itself, since $s<1/2$; by \eqref{eq:mgf} the probability that $l'<sn$ is at most $e^{-b_0n}$ for a constant $b_0>0$. A union bound over the listed vectors and the $T$ layers shows that, with probability at least $1-2^{\beta n}Te^{-b_0n}=1-o(1)$ for small $\beta$, no listed trajectory which has reached weight $sn$ drops below it again.
+
+It remains to exclude trajectories which stay below $sn$. Starting from a given vector of weight $m$, the probability of staying in $[m,sn)$ for $h$ steps is at most $e^{-c_0mh}$ when $h\ge 4\log n/\delta_0$, where \dfn{c0}$c_0=\delta_0^2/(8A)$. Indeed, inside this interval, $v=\delta_0m/(2A)$ gives $\E(e^{-v\Lambda}\mid\text{past})\le e^{-\delta_0v/2}$; iterating with the indicator of survival bounds the restricted exponential moment by $e^{-\delta_0vh/2}$, while on survival the total logarithmic increment is at most $\log n$. Now take a nonzero trajectory staying below $sn$ and a time at which its weight $m$ is smallest. On the longer side of this time, forward or backward, it stays in $[m,sn)$ for \dfn{h}$h=\lfloor T/2\rfloor$ steps. For each fixed time, direction and vector at that time, the layers on that side are independent with the same law, since a layer and its inverse have the same distribution. A union bound without conditioning on the minimum gives, for $C$ large,
+\[
+ 2(T+1)\sum_{m=1}^n\binom nm e^{-c_0mh}\le 2(T+1)\sum_{m=1}^n(ne^{-c_0h})^m=o(1).
+\]
+Only the previous paragraph used the size of the list. The maps $B^{-\trans}$ are products of layers with the same law, which gives the second assertion.
+\end{proof}
+
+Figure~\ref{fig:spread} shows the weight of the image of a single basis vector under the layers of Lemma~\ref{lem:spread}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_spread.pdf}
+\caption{Relative weight after $t$ layers of the walk of Lemma~\ref{lem:spread}, started from a single active wire, simulated for four values of $n$: median and the range from the 5th to the 95th percentile (200, 200, 100 and 40 runs). The dashed line is the value $1/2$ of a uniformly random vector. The median first exceeds $1/4$ at $t=22,30,38,46$ for the four values of $n$, so each factor of ten in $n$ costs eight more layers. These are observations of small samples and are not used in any proof.}
+\label{fig:spread}
+\end{figure}
+
+\section{A binary map for all pairs of sets}\label{sec:rank}
+
+The counting needed below concerns intersections of subspaces which depend on the observed set. We begin with a bound on rank loss which allows arbitrary shifts of sparse columns.
+
+\begin{lemma}\label{lem:sparse}
+Let $H$ be a random binary $t\times l$ matrix with independent \dfn{C0}Bernoulli$(C_0/n)$ entries, where $t,l\le n$ and $n\ge 2C_0$. Let $\mathcal F\subset\F^l\oplus\F^t$ be a fixed subspace of dimension $e$. Delete a fixed set $S$ of the $t$ rows and let \dfn{pi}$\pi$ be the projection onto the remaining coordinates. Suppose that $e\le t-|S|$ and that $\pi$ is injective on $\{w:(0,w)\in\mathcal F\}$. Then for every integer $j\ge1$,
+\[
+ \Prob\big\{\dim\ker\big[(v,w)\mapsto\pi(w+Hv)\big|_{\mathcal F}\big]\ge j\big\}\le 2^e(1-C_0/n)^{j^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Pass to the quotient of the range by the image of the pairs $(0,w)\in\mathcal F$, which has dimension equal to that of this space, say $h_1$. The remaining $e-h_1$ basis vectors have linearly independent $v$ parts; bring these to reduced echelon form and condition on all columns of $H$ which are not pivot columns. The images in the quotient are then independent shifted projections of Bernoulli columns. An affine subspace of codimension $j$ in the quotient lifts to one of codimension $j$ in the retained coordinates, and solving for $j$ coordinates after exposing the others shows that a column lies in it with probability at most $(1-C_0/n)^j$. If the images span a space of dimension at most $e-h_1-j$, then some subset of at most $e-h_1-j$ of them spans all of them, and this span has codimension at least $j$ in the quotient because $e\le t-|S|$. Condition on that subset and use the bound independently for at least $j$ of the other vectors. A union over the subsets gives the lemma.
+\end{proof}
+
+\subsection{Intersections of subspaces}
+Write \dfn{plus}$v_+=\max(v,0)$. \dfn{XY}Split $\F^n=X_0\oplus Y_0$ into coordinate spaces of dimensions $x=\lfloor n/2\rfloor$ and $y=n-x$, and let \dfn{T0}$T_0$ be the composition of the following three maps in time order, each acting on the updated coordinates:
+\[
+ v\gets v+L_0u,\qquad u\gets u+M_0v,\qquad v\gets v+N_0u,\qquad (u,v)\in X_0\oplus Y_0 ,
+\]
+where $L_0,M_0,N_0$ are independent matrices with independent Bernoulli$(C_0/n)$ entries. For a set $S$ of coordinates write \dfn{FS}$\F^S$ for the vectors supported in $S$.
+
+\begin{lemma}\label{lem:intersection}
+Let \dfn{WK}$\mathcal W,\mathcal K\subset\F^n$ be fixed subspaces of dimensions $a_1,a_2$, let $j\ge1$ and $n\ge 2C_0$. Then
+\[
+ \dim(T_0\mathcal W\cap\mathcal K)\le (a_1+a_2-n)_++4j
+\]
+except with probability at most $4\cdot 2^n(1-C_0/n)^{j^2}$. The same holds for $T_0^{-\trans}$.
+\end{lemma}
+
+\begin{proof}
+We use the following consequence of Lemma~\ref{lem:sparse}. Let $z_1,\ldots,z_l$ be linearly independent vectors, apply a fresh sparse matrix $H$ to them, add fixed shifts, and project to a fixed quotient of dimension $d_0$. The images have rank at least $\min(l,d_0)-j$ except with probability at most $2^n(1-C_0/n)^{j^2}$. Indeed, keep the first $\min(l,d_0)$ vectors, bring them to pivot form by changes of basis (applied also to the shifts), condition on the other columns of $H$, and argue as in the last part of that proof.
+
+If $a_1+a_2>n$, keep a subspace of $\mathcal W$ of dimension $n-a_2$ and add the discarded dimension to the bound. So let $a_1+a_2\le n$. The inverse $T_0^{-1}$ consists of the same three maps in the reverse order and has the same law, so we may exchange $\mathcal W$ and $\mathcal K$ and assume $a_1\le x$.
+
+After the first map, the projection of the current image of $\mathcal W$ to $Y_0$ has kernel of dimension at most $j$, outside an exceptional event covered by Lemma~\ref{lem:sparse} with no rows deleted, since $a_1\le y$. Keep a complement of the kernel, of dimension $w_1\ge a_1-j$; its vectors have linearly independent $Y_0$ coordinates. Condition on this choice. In the second map apply the bound twice to the new $X_0$ coordinates, once in $X_0$ and once modulo $\pi_X\mathcal K$, where $\pi_X$ is the projection to $X_0$. Since $w_1\le x$, the kernel of $\pi_X$ on the retained space has dimension at most $j$. With \dfn{h0}$h_0=\dim(\mathcal K\cap Y_0)$, so that $\dim\pi_X\mathcal K=a_2-h_0$, the vectors whose $X_0$ coordinate lies in $\pi_X\mathcal K$ form a space of dimension at most
+\[
+ (w_1+a_2-h_0-x)_++j\le y-h_0+j .
+\]
+Every vector ending in $\mathcal K$ lies in this space, because the third map does not change $X_0$. Discard at most $j$ dimensions from it so that $\pi_X$ becomes injective. For $u\in\pi_X\mathcal K$ the $Y_0$ coordinate required by membership in $\mathcal K$ is a fixed linear function of $u$ modulo $\mathcal K\cap Y_0$. Subtract it as a shift. Conditionally on the first two maps, $N_0$ acts on the linearly independent $X_0$ coordinates of a basis of what remains, and in the quotient of dimension $y-h_0$ the bound leaves a kernel of dimension at most $2j$. Together with the two discarded spaces, of dimension at most $j$ each, this gives $4j$ outside four exceptional events.
+
+For $T_0^{-\trans}$, the inverse transposes of the three maps are maps of the same form with the roles of $X_0$ and $Y_0$ exchanged and the matrices transposed. The argument applies since $a_1$ is at most both block dimensions.
+\end{proof}
+
+\begin{lemma}\label{lem:profiles}
+For $0<f<1/2$ there is \dfn{xi0}$\xi_0>0$ such that for every \dfn{eta0}$\eta_0>0$ and all large $n$ there is a reversible linear map \dfn{G0}$G_0$ of depth $O(\log n)$ with the following two properties.
+\begin{enumerate}
+\item Every nonidentity Pauli string on at most $fn$ output wires pulls back to a string of weight greater than $\xi_0n$.
+\item For output wires $E$ and sets $S_X,S_Z$ of input wires, the number of strings in $\cP(E)$ whose $X$ and $Z$ parts pull back to strings supported in $S_X$ and $S_Z$ is at most
+\[
+ 2^{(|E|+|S_X|-n)_++(|E|+|S_Z|-n)_++\eta_0n}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take $G_0=F_0T_0$, where $F_0$ is an independent product of layers as in Lemma~\ref{lem:spread} with $\tau=f$. Choose $\xi_0\in(0,1/2)$ with \dfn{H2}$H_2(\xi_0)<\beta$, where $H_2$ is the binary entropy in bits. Conditionally on $T_0$, apply Lemma~\ref{lem:spread} to the images under $T_0$ and $T_0^{-\trans}$ of all nonzero vectors of weight at most $\xi_0n$. With probability $1-o(1)$ every such input label is spread to weight more than $fn$, which gives the first property, independently of the value of $C_0$.
+
+For the second property condition on $F_0$. The allowed $X$ labels form a space isomorphic to $T_0\F^{S_X}\cap F_0^{-1}\F^E$, and the allowed $Z$ labels one isomorphic to $T_0^{-\trans}\F^{S_Z}\cap F_0^{\trans}\F^E$. Apply Lemma~\ref{lem:intersection} with $j=\lfloor\eta_0n/8\rfloor$ and take a union over both components and the at most $4^n$ pairs of an observed set and an input set. For $C_0$ large in terms of $\eta_0$ the failure probability is $o(1)$, so for all $E$ and $S$ each component has dimension at most $(|E|+|S|-n)_++\eta_0n/2$. Multiplying the two counts gives the property. In each of the three sparse matrices the largest row and column weights are $O(\log n)$ with probability $1-o(1)$, and a greedy edge colouring uses $O(\log n)$ layers of controlled-NOT gates per matrix.
+\end{proof}
+
+Figure~\ref{fig:rank} shows, for sampled sets and small $n$, how much the dimension of the intersection exceeds the value $(e+s-n)_+$ forced by counting.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_rank.pdf}
+\caption{The excess $\dim-(e+s-n)_+$ of the space of labels supported on $s$ input wires and mapped into $e=\lfloor 0.45n\rfloor$ output wires, for the map of Lemma~\ref{lem:profiles} with $C_0=8$ and $2\log_2 n$ pairing layers, divided by $n$. Largest value found over randomly sampled pairs of sets (200 pairs for each of five values of $s/n$ from $0.35$ to $0.75$ when $n\le512$, 60 pairs beyond) and both Pauli types. The lemma bounds this quantity by $\eta_0/2$ for all sets; only a sample of sets is tested here. The largest excess found is $2$ for every $n\ge128$.}
+\label{fig:rank}
+\end{figure}
+
+\section{Scrambling with arbitrary product backgrounds}\label{sec:products}
+
+We prove Theorem~\ref{thm:products}. The construction applies a fixed unitary to each block of a partition of the input wires and then the map of Lemma~\ref{lem:profiles}. The block unitaries make every Pauli operator small after the background wires are put in their states.
+
+\subsection{Uniform compression on one block}
+
+\begin{lemma}\label{lem:block}
+Fix an integer $g\ge1$ and constants \dfn{ra}$0<r<1$ and $0<a<1-r$. On $l$ qubits designate at most $rl$ wires and partition the others into parts of at most $g$ wires. For all large $l$ there is a unitary $U_l$ such that for every unit vector $\phi$ which is a product over the parts, and every nonidentity $P\in\cP_l$,
+\[
+ \norm{(I\otimes\bra\phi)U_l^*PU_l(I\otimes\ket\phi)}\le 2^{-al/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+\dfn{Ul}Put $D=2^l$, $\kappa_l=2^{-al/2}$ and draw $U_l$ from Haar measure. For a fixed unit vector $\psi$, the number $\bra\psi U_l^*PU_l\ket\psi$ has the law of $(W_1-W_2)/(W_1+W_2)$ with $W_1,W_2$ independent sums of $D/2$ exponential variables of mean one, as one sees by normalising a complex Gaussian vector in an eigenbasis of $P$, whose two eigenspaces have equal dimension. For $0<z<1$, the exponential moment of $(1-z)W_1-(1+z)W_2$ at $z/(1-z^2)$ gives
+\[
+ \Prob\big\{|(W_1-W_2)/(W_1+W_2)|>z\big\}\le 2(1-z^2)^{D/2}.
+\]
+Take $z=\kappa_l/2$, and take nets of mesh $\kappa_l/(8(l+1))$ on the unit sphere of the designated qubits together and separately on the sphere of each part. A unit sphere of complex dimension $d_1$ has a net of mesh $\epsilon_1$ with at most $(1+2/\epsilon_1)^{2d_1}$ points. The logarithm of the size of the product net is $O\big(l(2^{rl}+l2^g)\big)$, which together with $\log 4^l$ for the Pauli strings is $o(D\kappa_l^2)$ because $r<1-a$. Hence some $U_l$ satisfies the bound $\kappa_l/2$ on the whole net for all nonidentity $P$. Replacing each factor of a product vector by a net point moves the vector by at most $\kappa_l/8$ and the expectation by at most $\kappa_l/4$, so the bound $3\kappa_l/4$ holds for all product vectors. Taking the supremum over vectors on the designated qubits gives the operator norm, since the compressed operator is Hermitian.
+\end{proof}
+
+\subsection{The trace norm estimate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:products}]
+Choose $a$ with $2f<a<1-R$ and $r$ with $R<r<1-a$, take $\xi_0$ from Lemma~\ref{lem:profiles} and put \dfn{mu}$\mu=\min\{a\xi_0,a-2f\}>0$. Take $\eta_0<\mu/8$ in that lemma, then a large integer \dfn{b}$b$ with $1/b<\mu/8$, and finally $\zeta>0$ with $3ab\zeta<\mu/8$.
+
+Split the input wires into \dfn{M}$M=\lfloor n/b\rfloor$ blocks of sizes between $b/2$ and $3b$, each with at most a fraction $r$ of designated wires. To do this for a given background partition, distribute the $k$ designated wires as evenly as possible, list the background parts in order and cut the list at cumulative sizes nearest to $j(n-k)/M$, $1\le j<M$, keeping parts whole. Every block then has size $n/M+O(g+1)$ and $k/M+O(1)$ designated wires, which is enough when $b$ is large in terms of $g$ and $r-R$. Apply the unitaries of Lemma~\ref{lem:block} on the blocks in parallel and then $G_0$; moving the wires of a block together costs bounded depth. A block unitary on at most $3b$ qubits is a product of boundedly many one- and two-qubit gates without auxiliary qubits, and by the slack $\kappa_l/4$ in the proof of Lemma~\ref{lem:block} any fixed universal gate set which contains the controlled-NOT gate may be used.
+
+Mark the blocks which meet a further message wire; they contain at most $3b\zeta n$ wires. We allow all inputs of marked blocks to be arbitrary, jointly with the designated inputs and the reference, and by convexity take a pure product state on the background parts of the other blocks. For $P\in\cP(E)$, $P\ne I$, let \dfn{SP}$S(P)$ be the union of the blocks on which $G_0^*PG_0$ is not the identity, and \dfn{m}$m=|S(P)|$. By property (1) of Lemma~\ref{lem:profiles}, $m>\xi_0n$. Conjugate $G_0^*PG_0$ by the block unitaries and compress by the background states to get a Hermitian operator \dfn{AP}$A_P$ on the unrestricted inputs. It is a tensor product over blocks, and every unmarked block of size $l$ in $S(P)$ contributes a factor of norm at most $2^{-al/2}$. Hence
+\[
+ \norm{A_P}\le c_P=2^{-a(m-3b\zeta n)/2}.
+\]
+Let \dfn{omega}$\omega$ be the joint state of the unrestricted inputs and the reference, $\rho_{\mathrm{ref}}$ its reference marginal, and \dfn{ZP}$Z_P$ the partial trace of $(A_P\otimes I)\omega$ over the inputs. Testing against positive operators on the reference shows $-c_P\rho_{\mathrm{ref}}\le Z_P\le c_P\rho_{\mathrm{ref}}$, so $\Tr(Z_P\rho_{\mathrm{ref}}^{-1}Z_P)\le c_P^2$, with the inverse taken on the support of $\rho_{\mathrm{ref}}$. Here the reference may be taken finite dimensional, by purifying the input and using the Schmidt decomposition across the cut between input and reference. The difference in \eqref{eq:prod} is \dfn{Delta}$\Delta=d_E^{-1}\sum_{P\ne I}P\otimes Z_P$, sum over $P\in\cP(E)$. The Cauchy--Schwarz inequality, factoring through $I_E\otimes\rho_{\mathrm{ref}}^{1/2}$, and the orthogonality of Pauli strings give
+\[
+ \norm{\Delta}_1^2\le d_E\Tr\big(\Delta(I_E\otimes\rho_{\mathrm{ref}}^{-1})\Delta\big)=\sum_{P\ne I}\Tr(Z_P\rho_{\mathrm{ref}}^{-1}Z_P)\le\sum_{P\ne I}c_P^2 .
+\]
+There are at most $2^{M}\le 2^{n/b}$ possible sets $S(P)$, and for one of size $m$ property (2) of Lemma~\ref{lem:profiles} allows at most $2^{2(|E|+m-n)_++\eta_0n}$ strings. So the contribution of each set is at most $2$ to the power
+\[
+ 2(fn+m-n)_+-am+\eta_0n+3ab\zeta n .
+\]
+For $\xi_0n\le m\le n$ the first two terms are at most $-\mu n$: below $m=(1-f)n$ they equal $-am$, and above it they increase up to $(2f-a)n$. Therefore $\norm{\Delta}_1^2\le 2^{-\mu n/2}$. This gives \eqref{eq:prod}, and convexity gives the statement for mixtures.
+\end{proof}
+
+The two panels of Figure~\ref{fig:block} test the two ingredients at small sizes. On the left is the largest compression of a Pauli string found for a Haar random block unitary; on the right are exact output marginals of the full circuit of this section, computed from the block states and the linear map.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_block.pdf}
+\caption{Left: the largest value of $|\bra\psi U^*PU\ket\psi|$ over nonidentity Pauli strings $P$ and product vectors $\psi$ found by alternating maximisation, for Haar random $U$ on $l$ qubits, and the same maximum with $\psi=\ket{0\cdots0}$. The values shown are the largest over five samples of $U$ for $l\le5$, three for $l=6$ and one for $l=7$, and the maximisation gives only a lower bound on the true maximum. Right: the largest value of $\norm{\rho_E-d_E^{-1}I}_1$ over sampled output sets $E$ with $|E|=\lfloor n/5\rfloor$, for the circuit with one Haar random $U$ on every block of $l$ qubits followed by $G_0$ (with $C_0=4$; three samples of $G_0$ and $40$ sets each, $12$ when $|E|>8$), with random product inputs (solid) and, for $l=3,6$, with the worst product input found for one block placed in every block (dashed). The dashed curve for $l=1$ is exact: the product input which every block sends to $\ket0$ leaves the circuit as $\ket{0\cdots0}$, so the value is $2(1-2^{-|E|})$. Blocks must therefore be large. The dotted line is the value $\frac{8}{3\pi}2^{(2|E|-n)/2}$ for a Haar random state.}
+\label{fig:block}
+\end{figure}
+
+\section{Suppressing the compression of every Pauli operator}\label{sec:pmd}
+
+Let $u$ be the rotation of Theorem~\ref{thm:main}. The $3\times3$ matrix which gives the coefficients of $u^*Xu$, $u^*Yu$, $u^*Zu$ in $X,Y,Z$ has all diagonal entries equal to \dfn{qtheta}$q_\theta=(1+2\cos\theta)/3$. Let $b_\theta$ be its largest off-diagonal absolute row sum. For small $\theta>0$ we have $0<b_\theta<q_\theta<1$ and $b_\theta\to0$ as $\theta\to0$.
+
+\begin{lemma}\label{lem:pmd}
+Fix $0\le r<1$ and designate $k\le rm$ wires among $m$. There are a Clifford circuit $C$ of depth $O(\log m)$ and constants \dfn{gamma}$\gamma,\lambda>0$ such that the following holds for large $m$. Make at most $\gamma m$ further wires part of the message, put the other non-message wires in any computational basis states, and let \dfn{Wiso}$W$ be the resulting isometry obtained from $u^{\otimes m}C$. Then for every $P\in\cP_m\setminus\{I\}$,
+\[
+ \norm{W^*PW}\le e^{-\lambda m}.
+\]
+This holds for every sufficiently small fixed $\theta$, with $\lambda$ depending on it.
+\end{lemma}
+
+\begin{proof}
+Split the $m-k$ non-designated wires into two halves as evenly as possible and apply Hadamard gates to one of them. The fixed input states are then stabilised, up to signs given by the basis bits, by $X$ on the first half and by $Z$ on the second; these are the \emph{checks}. \dfn{L}Follow with a reversible linear circuit $L$ whose backward action on the $X$ and $Z$ labels is given by $B$ and $B^{-\trans}$, where $B$ is as in Lemma~\ref{lem:spread} with $\tau=1/4$, composed with a uniformly random permutation of the wires. A permutation is a product of two involutions, so it costs bounded depth.
+
+Apply Lemma~\ref{lem:spread} to all nonzero labels of weight at most \dfn{delta}$\delta m$; there are at most $2^{H_2(\delta)m}$ of them when $\delta<1/2$. An image of weight at least $m/4$, after the random permutation, misses a fixed set of $d_1$ positions with probability at most $(3/4)^{d_1}$. Choose $\gamma,\delta>0$ so small that $H_2(\delta)<\beta$, $\gamma<(1-r)/8$ and $(H_2(\gamma)+H_2(\delta))\log2<(1-r)/16$. After deleting any $\gamma m$ checks, each half still has at least $(1-r)m/4$ checks, and a union bound over the deletions and the labels shows that, for some choice of $B$ and of the permutation, every nonzero small $X$ label meets a remaining $Z$ check and every nonzero small $Z$ label meets a remaining $X$ check. Fix such a circuit $C$, including the Hadamard gates.
+
+Before the rotation, a Pauli string $Q$ has zero compression if $L^*QL$ anticommutes with some remaining check. The strings $Q$ for which $L^*QL$ commutes with all remaining checks form a group, and by the previous paragraph two distinct members differ on at least $d=\lfloor\delta m\rfloor$ wires. Now expand $u^{*\otimes m}Pu^{\otimes m}$ for $P$ of weight $w$. All strings in the expansion have the support of $P$. If $0<w<d$ every term has zero compression. If $w\ge d$, at most one term changing fewer than $d/2$ of the factors of $P$ can have nonzero compression, since two such would differ on fewer than $d$ wires; its coefficient is at most $q_\theta^w$. The other terms have total absolute coefficient at most
+\[
+ \sum_{j\ge d/2}\binom wj q_\theta^{w-j}b_\theta^{j}\le 2^mb_\theta^{d/2}.
+\]
+Choose $\theta$ so small that $2b_\theta^{\delta/2}<1$. Then both $q_\theta^d$ and the tail decay exponentially in $m$.
+\end{proof}
+
+\section{The relative estimate and recovery}\label{sec:cp}
+
+Fix $\alpha$ with \dfn{alpha}$f<\alpha<(1-R)/2$ and put $t=\lfloor\alpha n\rfloor$, $m=n-2t$. Split the wires into blocks \dfn{ADB}$A,D,B$ of sizes $t,m,t$. \dfn{G}Let $G$ be the map $G_0$ of Lemma~\ref{lem:profiles} with $\eta_0=\eta$ to be chosen below, and fix $0<\xi<\min(\xi_0,(\alpha-f)/2)$.
+
+\begin{definition}\label{def:syn}
+For a Pauli string $P$ on the output wires let $Q=G^*PG$. Its syndrome \dfn{synd}$\syn(P)$ consists of the $Z$ label of $Q$ on $A$ and the $X$ label of $Q$ on $B$; these mark the checks which $Q$ violates when $A$ is prepared in the $X$ basis and $B$ in the $Z$ basis.
+\end{definition}
+
+\begin{lemma}\label{lem:count}
+Let $|E|\le fn$ and $n$ be large. Every $P\in\cP(E)\setminus\{I\}$ has $G^*PG$ of weight greater than $\xi n$. For a set $S$ of at most $\xi n$ positions in $A\cup B$, at most $2^{\eta n}$ strings in $\cP(E)$ have $\supp\syn(P)\subset S$.
+\end{lemma}
+
+\begin{proof}
+The first claim is Lemma~\ref{lem:profiles}(1). The condition $\supp\syn(P)\subset S$ forbids $Z$ labels on $A\setminus S$ and $X$ labels on $B\setminus S$. The sets allowed for the $X$ and $Z$ labels have size at most $n-t+\xi n\le n-|E|$, so both positive parts in Lemma~\ref{lem:profiles}(2) vanish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put the $k$ designated wires in $D$; since $k/m$ is bounded away from one, Lemma~\ref{lem:pmd} applies to $D$. Let $C_1$ consist of the encoder of that lemma on $D$, Hadamard gates on $A$, and the identity on $B$, and let $C_2=G$. Let \dfn{J0}$J_0$ be the set of further message wires in $A\cup B$ and take $\zeta>0$ with $\zeta\le\xi/2$ and $\zeta n\le\gamma m$. Put \dfn{sP}$s(P)=|\supp\syn(P)\setminus J_0|$ and \dfn{p}$p=b_\theta/q_\theta$.
+
+The compression $V^*PV$ factors over the wires of $A$ and $B$ and the block $D$. A wire of $A\cup B$ outside $J_0$ on which $Q=G^*PG$ is not the identity contributes a factor of absolute value at most $q_\theta$, and at most $b_\theta$ if it lies in the syndrome: this is the expectation of the rotated factor in an eigenstate of the corresponding check, whose sign does not matter. If $Q$ is not the identity on $D$, Lemma~\ref{lem:pmd} gives a factor of norm at most $e^{-\lambda m}$. If $Q$ is the identity on $D$ and $P\ne I$ is supported in $E$, Lemma~\ref{lem:count} gives at least $\xi n/2$ wires of $(A\cup B)\setminus J_0$ on which $Q$ is not the identity. Norms multiply under tensor products, even when the message is entangled across the blocks. So there is a constant \dfn{lam0}$\lambda_0>0$, independent of $\eta$, with
+\begin{equation}\label{eq:suppress}
+ \norm{V^*PV}\le\max(e^{-\lambda m},q_\theta^{\xi n/2})\,p^{s(P)}\le e^{-\lambda_0n}p^{s(P)},\qquad P\in\cP(E)\setminus\{I\}.
+\end{equation}
+
+Now let $S$ be a random set containing each position of $(A\cup B)\setminus J_0$ independently with probability $p$. Then
+\[
+ \sum_{P\in\cP(E)}p^{s(P)}=\E\,\#\{P\in\cP(E):\supp\syn(P)\subset S\cup J_0\},
+\]
+which turns a weighted sum into a count. Choose $\theta$ so small that $4^n2^np^{\xi n/2}\le e^{-n}$, in addition to the requirement of Lemma~\ref{lem:pmd}. When $|S|\le\xi n/2$ the count is at most $2^{\eta n}$ by Lemma~\ref{lem:count}; otherwise bound it by $4^n$ and use $\Prob(|S|>\xi n/2)\le 2^np^{\xi n/2}$. Only now choose $\eta$ with $\eta\log2<\lambda_0/2$, and then the constant $C_0$ of Lemma~\ref{lem:profiles}; this order is possible because $\xi$ does not depend on $\eta$ or $C_0$. We get
+\begin{equation}\label{eq:l1}
+ \sum_{P\in\cP(E)\setminus\{I\}}\norm{V^*PV}\le e^{-\lambda_0n}(2^{\eta n}+e^{-n})\le e^{-cn},
+\end{equation}
+uniformly over the choices of message wires and basis bits. With the message space first, the Choi matrix of $\cN_E$ satisfies
+\[
+ d_E\,\mathrm{Choi}(\cN_E)=I+\sum_{P\in\cP(E)\setminus\{I\}}(V^*PV)^{\trans}\otimes P_E ,
+\]
+where $P_E$ is the restriction of $P$ to $E$, and $d_E\,\mathrm{Choi}(\cD_E)=I$. Here $\mathrm{Choi}(\Phi)=\sum_{i,j}\ket i\bra j\otimes\Phi(\ket i\bra j)$, and by Choi's theorem \cite{Choi} a map is completely positive exactly when this matrix is positive. The estimate \eqref{eq:l1} therefore gives \eqref{eq:cp}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:opt}]
+Take a pure background and a maximally entangled state of message and reference. The reduced state on $E$ and the reference has rank at most $2^{n-|E|}$, while the target is maximally mixed in dimension $2^{k'+|E|}$. If $k'+2|E|>n$, testing with the support projection shows that the trace norm distance is at least $2(1-2^{n-k'-2|E|})\ge1$.
+
+\dfn{Gam}For recovery write $d=d_E$ and let $\Gamma$ map the message tensored with a $d$-dimensional register into the surviving output by $\Gamma(\ket i\otimes\ket j)=\sqrt d\,(\bra j_E\otimes I)V\ket i$. Then $\Gamma^*\Gamma=d\,\mathrm{Choi}(\cN_E)^{\trans}$, so its spectrum lies in $[1-\epsilon,1+\epsilon]$, and $\Gamma=U_0(I+H_0)$ with $U_0$ an isometry, $H_0=H_0^*$ and $\norm{H_0}\le\epsilon$. The surviving channel is $X\mapsto\Gamma(X\otimes I/d)\Gamma^*$. Undo $U_0$ on its range, complete arbitrarily off it, and trace out the register, which gives
+\[
+ X\mapsto\Tr_2\big[(I+H_0)(X\otimes I/d)(I+H_0)\big].
+\]
+Trace preservation gives $2\Tr_2H_0=-\Tr_2H_0^2$, so the difference from the identity channel is
+\[
+ X\mapsto\Tr_2\big[H_0(X\otimes I/d)H_0\big]-\tfrac12(K_0X+XK_0),\qquad K_0=\Tr_2H_0^2/d\le\epsilon^2I .
+\]
+Both terms have diamond norm at most $\epsilon^2$.
+
+For the depth bound, take all inputs in the state zero and a non-message wire $i$. The observable $UZ_iU^*$ has expectation one, normalised trace zero, and acts on at most $2^{\mathrm{depth}}$ wires. If these fit inside a set $E$ with $|E|\le fn$ on which the marginal is within trace norm $\epsilon<1$ of $I/d_E$, the expectation is at most $\epsilon$. Hence $2^{\mathrm{depth}}\ge\lfloor fn\rfloor+1$.
+\end{proof}
+
+\subsection*{Adaptive observations}
+Theorem~\ref{thm:main} also covers an observer who chooses each next output wire from earlier measurement results and keeps an arbitrary quantum memory. For a fixed sequence of outcomes, the unnormalised final memory is a completely positive image of the reference and of the marginal on the wires visited along that branch; for at most $\lfloor fn\rfloor$ distinct wires, applying \eqref{eq:cp} branch by branch and summing with the record kept gives the same two-sided bounds compared with supplying independent maximally mixed qubits. There is no factor for the number of branches.
+
+Figure~\ref{fig:rot} shows the effect of the rotation on a small instance in which all output sets can be examined.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_rot.pdf}
+\caption{The smallest and largest eigenvalue of $2^{|E|}\rho_E$ over all $1820$ sets $E$ of $4$ output qubits out of $16$, for $U=C_2u^{\otimes16}C_1$ with random Clifford circuits $C_1,C_2$ (twelve layers of random two-qubit Cliffords each) applied to $\ket{0}$, as a function of the angle $\theta$; four instances. The shaded band is the range found for four Haar random states. At $\theta=0$ the state is a stabiliser state and the eigenvalues are $0$ or a power of $2$. This is a different circuit from that of Theorem~\ref{thm:main}, and no statement of the paper rests on it.}
+\label{fig:rot}
+\end{figure}
+
+\section{A bounded number of partners for each qubit}\label{sec:bounded}
+
+\begin{theorem}\label{thm:bounded}
+In Theorems~\ref{thm:products} and~\ref{thm:main} the circuit can be chosen so that the graph of all pairs of wires which ever share a gate has maximal degree bounded independently of $n$. The graph may depend on the circuit and the bound on the fixed parameters. The depth is still $O(\log n)$.
+\end{theorem}
+
+\begin{proof}
+We change the pairing layers and the sparse matrices; all constants in the constructions are then chosen with the new spreading estimate.
+
+\smallskip\noindent\emph{Spreading on a fixed graph.} In Lemma~\ref{lem:spread} take $s$ as before and \dfn{kappa}$0<\kappa<\min(1/16,1/2-s)$, and fix a large even integer \dfn{ddeg}$d$. For large $n$ there is a simple $d$-regular graph on the wires whose nontrivial adjacency eigenvalues have absolute value at most $\kappa d$, by Friedman's theorem \cite{Friedman}, see Bordenave \cite[Theorem~1]{Bordenave} for a second proof. Splitting the indicator of a set $S$ of $l$ wires into its constant and orthogonal parts shows that $S$ spans at most $\frac12dl(l/n+\kappa)$ edges.
+
+Use this graph in every layer. Mark each edge independently with probability $1/d$, keep a marked edge when no other marked edge meets it, and apply independent uniform elements of $\mathrm{GL}(2,\F)$ to the kept edges. Each edge is kept with probability $a_d/d$, where \dfn{ad}$a_d=(1-1/d)^{2d-2}$, and each wire is matched with probability $a_d$. For an active set $S$ of size $l>0$ let $N$ count the kept edges inside $S$ and \dfn{Ma}$M_a$ the matched active wires. Then
+\[
+ l'=l-N+Y,\qquad Y\mid(N,M_a)\sim\mathrm{Bin}(M_a-N,1/3),
+\]
+so $l/2\le l'\le 2l$, $\E M_a=a_dl$, $\E N\le a_dl(l/n+\kappa)/2$, and
+\[
+ \E l'\ge l+\tfrac13a_dl\big(1-2(l/n+\kappa)\big).
+\]
+The estimates \eqref{eq:mgf} hold with a constant depending on $d$: only the marks on edges meeting $S$ or adjacent to such edges, and the pair maps on edges meeting $S$, matter; there are $O_d(l)$ of them, and changing one changes $l'$ by $O_d(1)$. For $l\le n/8$ the concavity bound used in Lemma~\ref{lem:spread} gives
+\[
+ \E\Lambda\ge(\log2)\frac{a_dl-7\E N}{3l}\ge\frac{a_d\log2}{3}\Big(1-\frac72\big(\tfrac18+\kappa\big)\Big)>0 .
+\]
+For $n/8<l\le sn$, $\E l'/l$ exceeds one by a fixed amount and Taylor's formula gives a positive drift as before. For $l\ge sn$ the lower bound for $\E l'$ exceeds $sn$ by a fixed multiple of $n$, since $x\mapsto x+\frac13a_dx(1-2(x+\kappa))$ is increasing on $[0,1]$ and maps $s$ above itself. The law of a layer does not depend on the active set and is preserved by inversion and inverse transposition, so the rest of the proof of Lemma~\ref{lem:spread} applies.
+
+\smallskip\noindent\emph{Bounding the matrix degrees.} In Lemma~\ref{lem:profiles} use the new layers for $F_0$ and choose $C_0$ so large that, for each $F_0$, the union bound for failures of the intersection estimates is at most $e^{-2n}$; this is possible because $j$ there is linear in $n$. \dfn{Gev}Let $\mathcal G$ be the event that every row and column of $L_0,M_0,N_0$ has weight at most a constant $D_0$. For $D_0$ large each such condition has probability at least $e^{-1/6}$ by Markov's inequality, and the conditions are decreasing events of independent bits, so by the correlation inequality of Harris \cite{Harris} for decreasing events their joint probability is at least the product, hence at least $e^{-n}$ as there are at most $6n$ of them. Condition the matrices on $\mathcal G$. The probability of an intersection failure is then at most $e^{-n}$, and the spreading property still holds with high probability because it was proved conditionally on every $T_0$. Each wire then has at most $3D_0$ partners through the matrices, and edge colouring gives bounded depth.
+
+\smallskip\noindent\emph{The other operations.} Each block unitary of Theorem~\ref{thm:products} acts on its own wires. The encoder of Lemma~\ref{lem:pmd} uses another fixed graph of bounded degree on $D$. Each of the boundedly many permutations costs two layers of swaps, and one-qubit gates need no edges. The union of these graphs and matchings has bounded degree.
+\end{proof}
+
+\section{Non-Clifford gates are necessary}\label{sec:cost}
+
+Put all non-designated inputs in the state zero and entangle the $k$ designated wires maximally with a reference of $k$ qubits. Let \dfn{nu}$\nu$ be the stabiliser nullity of the resulting pure state on $n+k$ qubits, that is, $n+k$ minus the binary dimension of its group of Pauli stabilisers \cite{BCHK}. \dfn{rf}Put
+\[
+ r_f=\tfrac34\big(1-\sqrt{1-4f/3}\big),\qquad h_4(r)=H_2(r)+r\log_23 .
+\]
+
+\begin{theorem}\label{thm:cost}
+If a circuit satisfies the conclusion of Theorem~\ref{thm:products} or~\ref{thm:main} for zero backgrounds, with any error below one, for all $|E|\le fn$, then
+\begin{equation}\label{eq:cost}
+ \nu/n\ge R-1+h_4(r_f)-o(1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The physical part of a stabiliser is an injective function of the stabiliser, since the reference is maximally mixed. Every nonidentity physical part has weight greater than $fn$: otherwise its product with the corresponding reference string would have expectation of modulus one, whereas the trace norm estimate on $E$ and the reference bounds it by the error. (The relative estimate implies the trace norm estimate with the same error.) So the physical parts form an additive code over an alphabet of size four with $2^{n+k-\nu}$ words and minimum distance greater than $fn$.
+
+\dfn{M1}Fix $0<r<r_f$ and take a Hamming ball of radius $\lfloor rn\rfloor$ containing $M_1>0$ words. Two words drawn independently and uniformly from these have expected distance at least $fn(1-1/M_1)$. If a coordinate of such a word differs from the centre with probability $p_1$, then two independent copies differ there with probability at most $2p_1-4p_1^2/3$, by the Cauchy--Schwarz inequality on the three other symbols. Concavity and the average bound $r$ give $f(1-1/M_1)\le 2r-4r^2/3<f$, so $M_1$ is bounded. Averaging over centres,
+\[
+ 2^{n+k-\nu}\sum_{i\le rn}\binom ni3^i=O_r(4^n).
+\]
+Taking logarithms and letting $r\uparrow r_f$ gives \eqref{eq:cost}.
+\end{proof}
+
+The nullity changes as follows \cite{BCHK}. A Clifford gate maps the stabiliser group of a state bijectively onto that of the new state, so it preserves the nullity. Let now a gate act on a set $J$ of $j$ wires. A stabiliser of the old state which is the identity on $J$ commutes with the gate, hence stabilises the new state. These stabilisers form the kernel of the restriction to $J$, a linear map into a space of binary dimension $2j$, so the dimension of the stabiliser group drops by at most $2j$. For a $T$ gate on one wire the stabilisers with $I$ or $Z$ on that wire commute with it, and they form a subgroup of codimension at most one. The input is a stabiliser state, of nullity zero. Hence, when $h_4(r_f)>1-R$, every circuit as in Theorem~\ref{thm:cost} contains a linear number of non-Clifford gates of bounded arity. At $R=0$ this happens for $f>0.3308\ldots$, and at $f=0.49$ it gives $\liminf\nu/n>0.38$. In Theorem~\ref{thm:main} the non-Clifford gates are a single layer of $n$ identical one-qubit rotations. Figure~\ref{fig:rate} shows the three curves.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{fig_rate.pdf}
+\caption{Message rate against observed fraction. Solid: the line $R=1-2f$, below which Theorems~\ref{thm:products} and~\ref{thm:main} apply. Dashed: the curve $R=1-h_4(r_f)$, above which Theorem~\ref{thm:cost} rules out circuits whose output on basis states is a stabiliser state, in particular Clifford circuits. Dotted: the quantum Gilbert--Varshamov curve $R=1-h_4(f)$ of stabiliser codes, reached at depth $O(\log n)$ in \cite{AGHS}. The shaded region needs non-Clifford gates.}
+\label{fig:rate}
+\end{figure}
+
+\section{Bounded interaction strength and conservation laws}\label{sec:time}
+
+A layer of disjoint gates can be realised in one unit of time by a sum of Hamiltonian terms on the gates, each of norm at most $\pi$, so the circuits above take logarithmic time with a bounded interaction strength at each site. Lower bounds of this kind come from locality and operator growth \cite{LSHOH,BGL,CL}.
+
+\begin{theorem}\label{thm:time}
+Let $U(t)$ be generated by a piecewise continuous Hamiltonian $\sum_AH_A(t)$ with each term supported on at most two sites, and let \dfn{Jt}$\mathsf J(t)=\max_i\sum_{A\ni i}\norm{H_A(t)}$. \dfn{T1}Suppose that at time $T_1$, for every computational basis input, every marginal on $m$ sites is within trace norm $\epsilon<1$ of maximally mixed. Then
+\[
+ 4\int_0^{T_1}\mathsf J(t)\,dt\ge\log\big(4m(1-\epsilon)\big).
+\]
+\end{theorem}
+
+\begin{proof}
+Use the normalised Hilbert--Schmidt norm. Put $O(t)=U(t)Z_1U(t)^*$. \dfn{Di}Let $D_i$ project on the Pauli strings which are not the identity at site $i$, and put $b_i=\norm{D_iO}_2$ and \dfn{Bt}$B_1=\sum_ib_i$. A term not meeting $i$ gives a skew-adjoint commutator which commutes with $D_i$, so it does not change $b_i$; for a term on $\{i,j\}$ the part $D_iO$ again drops out by skew-adjointness and the term only sees $D_j(I-D_i)O$. Hence, almost everywhere,
+\[
+ b_i'\le 2\sum_{j\ne i}\norm{H_{\{i,j\}}(t)}\,b_j,
+\]
+and therefore $B_1'\le2\mathsf J B_1$ with $B_1(0)=1$. Let $E$ consist of the $m$ sites with the largest $b_i$ at time $T_1$ and let $z$ be the largest of the others, or zero. The normalised partial trace of $O(T_1)$ onto $E$ has operator norm at most one, and its normalised trace norm is at most $\epsilon$, because
+\[
+ 2^{-m}\,\Tr_{E^c}O(T_1)\,2^{m-n}=2^{-n}\sum_{v\in\{0,1\}^n}(-1)^{v_1}\Tr_{E^c}\big(U(T_1)\ket v\bra vU(T_1)^*\big)
+\]
+and the maximally mixed parts cancel. So the squared Pauli weight of $O(T_1)$ supported in $E$ is at most $\epsilon$. Counting every other string at least once,
+\[
+ 1-\epsilon\le\sum_{i\notin E}b_i^2\le z\,(B_1-mz)\le B_1^2/(4m).
+\]
+Integrating the bound on $B_1$ proves the claim.
+\end{proof}
+
+With $\mathsf J$ bounded and $m=\lfloor fn\rfloor$ this gives a time of order at least $\log n$. Allowing the interactions to depend on time cannot be avoided in the product input statement:
+
+\begin{theorem}\label{thm:conserve}
+Suppose that for every pure product input, every marginal on $m$ sites of the output of a unitary $U$ is within trace norm $\epsilon$ of maximally mixed. If $U$ commutes with a nonscalar sum of terms each supported on at most $\ell$ sites, where \dfn{ell}$1\le\ell\le m$, then
+\[
+ \epsilon\ge\Big(\frac{m}{16\,\mathrm e^2n}\Big)^{\ell}.
+\]
+In particular, for $m=\lfloor fn\rfloor$ and $\epsilon=e^{-cn}$, the locality of such a conserved observable is of order $n$.
+\end{theorem}
+
+\begin{proof}
+\dfn{Fr}Taking a Hermitian part if necessary, let \dfn{Hc}$H$ be Hermitian with $\Tr H=0$, $\norm H=1$, commuting with $U$, and let $H_j$ be its part of Pauli weight $j$. For an output state $\sigma$ of a separable input put
+\[
+ F_\sigma(r)=\sum_{j=1}^{\ell}\frac{(r)_j}{(n)_j}\Tr(H_j\sigma),\qquad (r)_j=r(r-1)\cdots(r-j+1).
+\]
+For integers $0\le r\le m$ this is the expectation of $H$ after keeping a uniformly random set of $r$ sites and replacing the others by maximally mixed qubits, so $|F_\sigma(r)|\le\epsilon$. Interpolate at $0,d_2,\ldots,\ell d_2$ with $d_2=\lfloor m/\ell\rfloor\ge m/(2\ell)$. At $n$ the sum of the absolute values of the Lagrange coefficients is at most $(n/d_2)^{\ell}\sum_{j=0}^{\ell}1/(j!(\ell-j)!)\le(4\mathrm en/m)^{\ell}$. Since $F_\sigma(n)=\Tr(H\sigma)$ equals the energy of the input, every separable input has energy of modulus at most $(4\mathrm en/m)^{\ell}\epsilon$. Now take an eigenstate with energy of modulus one and apply to each qubit the depolarising map $X\mapsto p_2X+(1-p_2)\Tr(X)I/2$. For $|p_2|\le1/3$ this map is entanglement breaking \cite{HSR}, so the result is separable, and its energy is a polynomial of degree at most $\ell$ in $p_2$. Interpolate at $\ell+1$ equally spaced points of $[-1/3,1/3]$ and evaluate at $p_2=1$. The numerator factors of the Lagrange coefficients are at most $4/3$ and the spacing is $2/(3\ell)$, so the cost is at most $(2\ell)^{\ell}2^{\ell}/\ell!\le(4\mathrm e)^{\ell}$. Combining the two bounds gives the theorem.
+\end{proof}
+
+A time-independent Hamiltonian commutes with its own evolution, so no autonomous Hamiltonian of locality $o(n)$ reaches exponential accuracy on all product inputs. The same interpolation applies to local observables of the circuits above. \dfn{l1}Let $l_1=\lfloor\zeta n\rfloor$, let $A_1$ be a traceless Hermitian observable of norm one and Pauli degree at most $\ell\le l_1$, and suppose that $UA_1U^*$ has Pauli degree at most $\ell'\le m$, where $U$ is a circuit of Theorem~\ref{thm:products} or~\ref{thm:main} and $m=\lfloor fn\rfloor$. Inputs which are arbitrary on $l_1$ wires and maximally mixed elsewhere are allowed, so interpolating on the output bounds their expectation of $A_1$ by $(4\mathrm en/m)^{\ell'}\epsilon$; interpolating an extremal eigenstate of $A_1$ over its restrictions to at most $l_1$ sites then gives
+\[
+ \epsilon\ge\Big(\frac{l_1}{4\mathrm en}\Big)^{\ell}\Big(\frac{m}{4\mathrm en}\Big)^{\ell'}.
+\]
+Thus these circuits turn every observable of sublinear degree into one of linear degree.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Let $1-R-2f$ tend to zero with $n$. How fast may it tend to zero for circuits of depth $O(\log n)$ with the conclusion of Theorem~\ref{thm:products}? The proof stops at Lemma~\ref{lem:block}: its net argument needs blocks of size $b$ with $b$ large compared with the inverse of the gap, and the unitary on a block costs a number of gates exponential in $b$.
+\item Can the relative estimate \eqref{eq:cp} be obtained for every product background? The proof of Theorem~\ref{thm:main} uses that each background wire is an eigenstate of one Pauli check, so that violated checks can be counted. For block backgrounds as in Theorem~\ref{thm:products} there is no such check, and Lemma~\ref{lem:block} only bounds norms one string at a time, which is enough for the sum of squares but not for the sum of norms in \eqref{eq:l1}.
+\item Is there an efficient decoder for the circuits of Theorem~\ref{thm:main}? Corollary~\ref{cor:opt} obtains a decoder from the polar decomposition of $\Gamma$, which gives no bound on its circuit complexity.
+\item What is the smallest number of non-Clifford gates for given $R$ and $f$? The bound \eqref{eq:cost} uses only the minimum distance of the stabiliser code, and it is empty when $h_4(r_f)\le 1-R$, while Theorem~\ref{thm:main} uses $n$ rotations throughout the range.
+\item Can a fixed Hamiltonian scramble? Sekino and Susskind \cite{SS} ask about matrix quantum mechanics and black holes, where the dynamics is autonomous. The layers of our circuits depend on time, and by Theorem~\ref{thm:conserve} an autonomous Hamiltonian of locality $o(n)$ cannot reach exponential accuracy on all product inputs, so both the class of inputs and the target state have to be changed.
+\end{enumerate}
+
+\section*{Data and code availability}
+No external data were used. The programs for the numerical experiments and figures, their output, the source files and the compiled paper are at
+\url{https://github.com/yspennstate/fast-scrambling-singleton-bound}. The research methodology is documented at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+The author acknowledges the Math Brain~\cite{MathBrain,MathBrainPaper} and Brain Framework~\cite{BrainFramework}
+research infrastructure used during this study.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving problems. The author proposed studying questions from the work of Leonard Susskind with the Math Brain and set the research direction.
+
+The paper started from a result of an OpenAI Codex agent, which developed the two constructions with the Math Brain and the cited literature, stated the theorems, derived and checked their proofs and wrote a first manuscript. A Claude agent (Claude Sonnet 5.6, Anthropic) found that result in the Math Brain records. Claude agents (Claude Sonnet 5.6, Anthropic) read the proofs again line by line, wrote and ran the numerical experiments, including a comparison of the marginal formula with a direct state vector computation, computed the curves of Figure~\ref{fig:rate}, checked the cited literature and prepared the present text.
+
+The numerical experiments test small instances of the lemmas and are not part of any proof. No proof assistant was used, and no independent check by a person is claimed. The author takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{AGHS} E.~Anand, E.~Gorokhovsky, J.~Hritz and J.~Sun, \emph{Good stabilizer codes from shallow Clifford circuits with random matchings}, preprint, 2026, \arxiv{2608.18536}.
+\bibitem{Aud} K.~M.~R. Audenaert, \emph{A sharp continuity estimate for the von Neumann entropy}, J. Phys. A \textbf{40} (2007), 8127--8136, \arxiv{quant-ph/0610146}.
+\bibitem{BGL} G.~Bentsen, Y.~Gu and A.~Lucas, \emph{Fast scrambling on sparse graphs}, Proc. Natl. Acad. Sci. USA \textbf{116} (2019), 6689--6694, \arxiv{1805.08215}.
+\bibitem{BGG} T.~Bergamaschi, L.~Golowich and S.~Gunn, \emph{Approaching the quantum Singleton bound with approximate error correction}, preprint, 2022, \arxiv{2212.09935}.
+\bibitem{B} T.~Bergamaschi, \emph{Pauli manipulation detection codes and applications to quantum communication over adversarial channels}, preprint, \arxiv{2304.06269}.
+\bibitem{BCHK} M.~Beverland, E.~Campbell, M.~Howard and V.~Kliuchnikov, \emph{Lower bounds on the non-Clifford resources for quantum computations}, Quantum Sci. Technol. \textbf{5} (2020), 035009, \arxiv{1904.01124}.
+\bibitem{Bordenave} C.~Bordenave, \emph{A new proof of Friedman's second eigenvalue theorem and its extension to random lifts}, Ann. Sci. \'Ec. Norm. Sup\'er. \textbf{53} (2020), 1393--1439, \arxiv{1502.04482}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{BF1} W.~Brown and O.~Fawzi, \emph{Scrambling speed of random quantum circuits}, preprint, 2012, \arxiv{1210.6644}.
+\bibitem{BF2} W.~Brown and O.~Fawzi, \emph{Short random circuits define good quantum error correcting codes}, IEEE Int. Symp. Inform. Theory (2013), 346--350, \arxiv{1312.7646}.
+\bibitem{BF3} W.~Brown and O.~Fawzi, \emph{Decoupling with random quantum circuits}, Comm. Math. Phys. \textbf{340} (2015), 867--900, \arxiv{1307.0632}.
+\bibitem{CC} N.~J. Cerf and R.~Cleve, \emph{Information-theoretic interpretation of quantum error-correcting codes}, Phys. Rev. A \textbf{56} (1997), 1721--1732, \doi{10.1103/PhysRevA.56.1721}.
+\bibitem{CL} C.-F.~Chen and A.~Lucas, \emph{Operator growth bounds from graph theory}, Comm. Math. Phys. \textbf{385} (2021), 1273--1323, \arxiv{1905.03682}.
+\bibitem{Choi} M.-D. Choi, \emph{Completely positive linear maps on complex matrices}, Linear Algebra Appl. \textbf{10} (1975), 285--290, \doi{10.1016/0024-3795(75)90075-0}.
+\bibitem{CGS} C.~Cr\'epeau, D.~Gottesman and A.~Smith, \emph{Approximate quantum error-correcting codes and secret sharing schemes}, EUROCRYPT 2005, \arxiv{quant-ph/0503139}.
+\bibitem{Friedman} J.~Friedman, \emph{A proof of Alon's second eigenvalue conjecture and related problems}, Mem. Amer. Math. Soc. \textbf{195} (2008), no.~910, \doi{10.1090/memo/0910}.
+\bibitem{GKHJF} M.~J. Gullans, S.~Krastanov, D.~A. Huse, L.~Jiang and S.~T. Flammia, \emph{Quantum coding with low-depth random circuits}, Phys. Rev. X \textbf{11} (2021), 031066, \arxiv{2010.09775}.
+\bibitem{Harris} T.~E. Harris, \emph{A lower bound for the critical probability in a certain percolation process}, Proc. Cambridge Philos. Soc. \textbf{56} (1960), 13--20, \doi{10.1017/S0305004100034241}.
+\bibitem{HP} P.~Hayden and J.~Preskill, \emph{Black holes as mirrors: quantum information in random subsystems}, J. High Energy Phys. \textbf{2007}, no.~9, 120, \arxiv{0708.4025}.
+\bibitem{Hoeffding} W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30, \doi{10.1080/01621459.1963.10500830}.
+\bibitem{HSR} M.~Horodecki, P.~W. Shor and M.~B. Ruskai, \emph{Entanglement breaking channels}, Rev. Math. Phys. \textbf{15} (2003), 629--641, \doi{10.1142/S0129055X03001709}.
+\bibitem{KL} E.~Knill and R.~Laflamme, \emph{Theory of quantum error-correcting codes}, Phys. Rev. A \textbf{55} (1997), 900--911, \doi{10.1103/PhysRevA.55.900}.
+\bibitem{LSHOH} N.~Lashkari, D.~Stanford, M.~Hastings, T.~Osborne and P.~Hayden, \emph{Towards the fast scrambling conjecture}, J. High Energy Phys. \textbf{2013}, no.~4, 022, \arxiv{1111.6580}.
+\bibitem{LDLM} G.~Liu, Z.~Du, Z.-W.~Liu and X.~Ma, \emph{Approximate quantum error correction with 1D log-depth circuits}, PRX Quantum \textbf{7} (2026), 010331, \arxiv{2503.17759}.
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, public software repository, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \doi{10.5281/zenodo.24156239}.
+\bibitem{PBOM} T.~Parella-Dilm\'e, J.~Barber\`a-Rodr\'iguez, S.~F.~E. Oliviero and A.~A. Mele, \emph{Strong unitary designs in optimal depth and space}, preprint, 2026, \arxiv{2608.13491}.
+\bibitem{SMLBH} T.~Schuster, F.~Ma, A.~Lombardi, F.~Brand\~ao and H.-Y.~Huang, \emph{Strong random unitaries and fast scrambling}, preprint, 2025, \arxiv{2509.26310}.
+\bibitem{SS} Y.~Sekino and L.~Susskind, \emph{Fast scramblers}, J. High Energy Phys. \textbf{2008}, no.~10, 065, \arxiv{0808.2096}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+{\small\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{7pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$n$ & number of qubits (wires) of the circuit & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:n]{p.~\pageref*{def:n}}}\\[2pt]
+$R$ & message rate & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:R]{p.~\pageref*{def:R}}}\\[2pt]
+$f$ & fraction of output wires observed & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:f]{p.~\pageref*{def:f}}}\\[2pt]
+$k$ & number $\lfloor Rn\rfloor$ of designated input wires & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:k]{p.~\pageref*{def:k}}}\\[2pt]
+$E$ & set of observed output wires & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:E]{p.~\pageref*{def:E}}}\\[2pt]
+$d_E$ & $2^{|E|}$ & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:dE]{p.~\pageref*{def:dE}}}\\[2pt]
+$c$, $\zeta$ & error exponent and fraction of further message wires & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:zeta]{p.~\pageref*{def:zeta}}}\\[2pt]
+$\rho_{E,\mathrm{ref}}$ & joint state of the observed outputs and the reference & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:rho]{p.~\pageref*{def:rho}}}\\[2pt]
+$g$ & bound on the size of the parts of the background & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:g]{p.~\pageref*{def:g}}}\\[2pt]
+$V$, $\cN_E$, $\cD_E$, $\preceq$ & encoding isometry, output channel on $E$, replacement channel, order of completely positive maps & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:V]{p.~\pageref*{def:V}}}\\[2pt]
+$\theta$, $u$ & angle and one-qubit rotation & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\[2pt]
+$U$, $C_1$, $C_2$ & the circuit $C_2u^{\otimes n}C_1$ and its two Clifford parts & \mbox{\S\ref{sec:intro}} & \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}\\[2pt]
+$\F$, $|v|$ & field with two elements; Hamming weight & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:F2]{p.~\pageref*{def:F2}}}\\[2pt]
+$B$, $B^{-\trans}$ & reversible binary map and its action on $Z$ labels & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:Binv]{p.~\pageref*{def:Binv}}}\\[2pt]
+$\cP_m$, $\cP(E)$ & Pauli strings without phases, on $m$ qubits or supported in $E$ & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:Pm]{p.~\pageref*{def:Pm}}}\\[2pt]
+$\tau$ & fraction of wires reached by spreading & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:tau]{p.~\pageref*{def:tau}}}\\[2pt]
+$C$, $\beta$ & depth constant and list exponent of the spreading lemma & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:beta]{p.~\pageref*{def:beta}}}\\[2pt]
+$T$ & number $\lceil C\log n\rceil$ of pairing layers & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\[2pt]
+$s$ & threshold fraction in $(\max(\tau,1/4),1/2)$ in the proof of Lemma~\ref{lem:spread} & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:s]{p.~\pageref*{def:s}}}\\[2pt]
+$l$, $l'$ & weight before and after one layer & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:l]{p.~\pageref*{def:l}}}\\[2pt]
+$N$, $\iota$ & number of active pairs; indicator of an active idle wire & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:N]{p.~\pageref*{def:N}}}\\[2pt]
+$\Lambda$ & logarithmic increment $\log(l'/l)$ & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:Lambda]{p.~\pageref*{def:Lambda}}}\\[2pt]
+$A$, $\delta_0$, $c_0$ & variance constant, drift and survival exponent & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:Ac]{p.~\pageref*{def:Ac}}}\\[2pt]
+$h$ (spreading) & length $\lfloor T/2\rfloor$ of a one-sided path & \mbox{\S\ref{sec:spread}} & \mbox{\hyperref[def:h]{p.~\pageref*{def:h}}}\\[2pt]
+$C_0$ & density constant of the sparse matrices & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:C0]{p.~\pageref*{def:C0}}}\\[2pt]
+$\mathcal F$, $\pi$, $S$ & fixed subspace, projection and deleted rows in the rank bound & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:pi]{p.~\pageref*{def:pi}}}\\[2pt]
+$v_+$ & $\max(v,0)$ & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:plus]{p.~\pageref*{def:plus}}}\\[2pt]
+$T_0$, $L_0$, $M_0$, $N_0$ & three sparse shears & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:T0]{p.~\pageref*{def:T0}}}\\[2pt]
+$X_0$, $Y_0$, $x$, $y$ & the two halves of the coordinates and their dimensions & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:XY]{p.~\pageref*{def:XY}}}\\[2pt]
+$\F^S$ & vectors supported in the coordinates $S$ & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:FS]{p.~\pageref*{def:FS}}}\\[2pt]
+$\mathcal W$, $\mathcal K$, $a_1$, $a_2$, $j$ & fixed subspaces, their dimensions and the rank loss & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:WK]{p.~\pageref*{def:WK}}}\\[2pt]
+$h_0$ & $\dim(\mathcal K\cap Y_0)$ & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:h0]{p.~\pageref*{def:h0}}}\\[2pt]
+$\xi_0$, $\eta_0$ & spreading fraction and counting slack & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:xi0]{p.~\pageref*{def:xi0}}}\\[2pt]
+$G_0$, $F_0$ & the binary map $F_0T_0$ and its spreading part & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:G0]{p.~\pageref*{def:G0}}}\\[2pt]
+$H_2$ & binary entropy in bits & \mbox{\S\ref{sec:rank}} & \mbox{\hyperref[def:H2]{p.~\pageref*{def:H2}}}\\[2pt]
+$r$, $a$ (block) & bound on the designated fraction and suppression exponent & \mbox{\S\ref{sec:products}} & \mbox{\hyperref[def:ra]{p.~\pageref*{def:ra}}}\\[2pt]
+$\mu$ & $\min\{a\xi_0,a-2f\}$ & \mbox{\S\ref{sec:products}} & \mbox{\hyperref[def:mu]{p.~\pageref*{def:mu}}}\\[2pt]
+$b$, $M$ & block size and number of blocks & \mbox{\S\ref{sec:products}} & \mbox{\hyperref[def:b]{p.~\pageref*{def:b}}}\\[2pt]
+$U_l$, $D$, $\kappa_l$ & block unitary on $l$ qubits, the number $2^l$ and the bound $2^{-al/2}$ & \mbox{\S\ref{sec:products}} & \mbox{\hyperref[def:Ul]{p.~\pageref*{def:Ul}}}\\[2pt]
+$S(P)$, $m$ & union of the blocks on which the pulled back string acts, and its size & \mbox{\S\ref{sec:products}} & \mbox{\hyperref[def:SP]{p.~\pageref*{def:SP}}}\\[2pt]
+$A_P$, $c_P$ & compressed operator and its norm bound & \mbox{\S\ref{sec:products}} & \mbox{\hyperref[def:AP]{p.~\pageref*{def:AP}}}\\[2pt]
+$\omega$, $\rho_{\mathrm{ref}}$ & state of unrestricted inputs and reference; its marginal & \mbox{\S\ref{sec:products}} & \mbox{\hyperref[def:omega]{p.~\pageref*{def:omega}}}\\[2pt]
+$Z_P$ & partial trace of $(A_P\otimes I)\omega$ & \mbox{\S\ref{sec:products}} & \mbox{\hyperref[def:ZP]{p.~\pageref*{def:ZP}}}\\[2pt]
+$\Delta$ & difference between the output state and the target & \mbox{\S\ref{sec:products}} & \mbox{\hyperref[def:Delta]{p.~\pageref*{def:Delta}}}\\[2pt]
+$q_\theta$, $b_\theta$ & diagonal entry and off-diagonal row bound of the rotation & \mbox{\S\ref{sec:pmd}} & \mbox{\hyperref[def:qtheta]{p.~\pageref*{def:qtheta}}}\\[2pt]
+$\gamma$, $\lambda$ & fraction of freed wires and suppression exponent & \mbox{\S\ref{sec:pmd}} & \mbox{\hyperref[def:gamma]{p.~\pageref*{def:gamma}}}\\[2pt]
+$L$ & reversible linear circuit of the encoder & \mbox{\S\ref{sec:pmd}} & \mbox{\hyperref[def:L]{p.~\pageref*{def:L}}}\\[2pt]
+$W$ & isometry obtained from $u^{\otimes m}C$ & \mbox{\S\ref{sec:pmd}} & \mbox{\hyperref[def:Wiso]{p.~\pageref*{def:Wiso}}}\\[2pt]
+$\delta$, $d$, $d_1$ & small weight fraction, resulting distance and number of fixed positions & \mbox{\S\ref{sec:pmd}} & \mbox{\hyperref[def:delta]{p.~\pageref*{def:delta}}}\\[2pt]
+$\alpha$, $t$ & size fraction and size of the check blocks & \mbox{\S\ref{sec:cp}} & \mbox{\hyperref[def:alpha]{p.~\pageref*{def:alpha}}}\\[2pt]
+$A$, $D$, $B$ & the three blocks of input wires & \mbox{\S\ref{sec:cp}} & \mbox{\hyperref[def:ADB]{p.~\pageref*{def:ADB}}}\\[2pt]
+$G$ & the map $G_0$ with $\eta_0=\eta$, used on the three blocks & \mbox{\S\ref{sec:cp}} & \mbox{\hyperref[def:G]{p.~\pageref*{def:G}}}\\[2pt]
+$\syn(P)$ & positions of the violated checks & \mbox{\S\ref{sec:cp}} & \mbox{\hyperref[def:synd]{p.~\pageref*{def:synd}}}\\[2pt]
+$J_0$ & further message wires in $A\cup B$ & \mbox{\S\ref{sec:cp}} & \mbox{\hyperref[def:J0]{p.~\pageref*{def:J0}}}\\[2pt]
+$s(P)$, $p$ & number of syndrome positions outside $J_0$; $b_\theta/q_\theta$ & \mbox{\S\ref{sec:cp}} & \mbox{\hyperref[def:sP]{p.~\pageref*{def:sP}}}\\[2pt]
+$\lambda_0$ & exponent in the bound on one compression & \mbox{\S\ref{sec:cp}} & \mbox{\hyperref[def:lam0]{p.~\pageref*{def:lam0}}}\\[2pt]
+$\Gamma$, $U_0$, $H_0$, $K_0$ & operators of the recovery argument & \mbox{\S\ref{sec:cp}} & \mbox{\hyperref[def:Gam]{p.~\pageref*{def:Gam}}}\\[2pt]
+$\kappa$, $d$ (graph) & eigenvalue bound and degree of the fixed graph & \mbox{\S\ref{sec:bounded}} & \mbox{\hyperref[def:kappa]{p.~\pageref*{def:kappa}}}\\[2pt]
+$a_d$ & $(1-1/d)^{2d-2}$ & \mbox{\S\ref{sec:bounded}} & \mbox{\hyperref[def:ad]{p.~\pageref*{def:ad}}}\\[2pt]
+$M_a$ & number of matched active wires & \mbox{\S\ref{sec:bounded}} & \mbox{\hyperref[def:Ma]{p.~\pageref*{def:Ma}}}\\[2pt]
+$\mathcal G$, $D_0$ & event of bounded row and column weights, and the bound & \mbox{\S\ref{sec:bounded}} & \mbox{\hyperref[def:Gev]{p.~\pageref*{def:Gev}}}\\[2pt]
+$\nu$ & stabiliser nullity & \mbox{\S\ref{sec:cost}} & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\[2pt]
+$r_f$, $h_4$ & relative radius and quaternary entropy function & \mbox{\S\ref{sec:cost}} & \mbox{\hyperref[def:rf]{p.~\pageref*{def:rf}}}\\[2pt]
+$M_1$, $p_1$ & number of code words in a ball; probability that a coordinate differs from the centre & \mbox{\S\ref{sec:cost}} & \mbox{\hyperref[def:M1]{p.~\pageref*{def:M1}}}\\[2pt]
+$\mathsf J(t)$ & largest total strength of the interactions at one site & \mbox{\S\ref{sec:time}} & \mbox{\hyperref[def:Jt]{p.~\pageref*{def:Jt}}}\\[2pt]
+$T_1$ & time at which the marginals are close to maximally mixed & \mbox{\S\ref{sec:time}} & \mbox{\hyperref[def:T1]{p.~\pageref*{def:T1}}}\\[2pt]
+$D_i$, $b_i$, $B_1$ & projection on strings acting at $i$, its norm on $O(t)$, and the sum & \mbox{\S\ref{sec:time}} & \mbox{\hyperref[def:Di]{p.~\pageref*{def:Di}}}\\[2pt]
+$\ell$ & largest support of a term of the conserved observable & \mbox{\S\ref{sec:time}} & \mbox{\hyperref[def:ell]{p.~\pageref*{def:ell}}}\\[2pt]
+$H$, $H_j$, $F_\sigma$ & conserved observable, its part of weight $j$, interpolation polynomial & \mbox{\S\ref{sec:time}} & \mbox{\hyperref[def:Hc]{p.~\pageref*{def:Hc}}}\\[2pt]
+$(r)_j$, $d_2$, $p_2$ & falling factorial, node spacing and depolarising parameter & \mbox{\S\ref{sec:time}} & \mbox{\hyperref[def:Fr]{p.~\pageref*{def:Fr}}}\\[2pt]
+$l_1$, $A_1$, $\ell'$ & size of the input set, local observable and the degree of its image & \mbox{\S\ref{sec:time}} & \mbox{\hyperref[def:l1]{p.~\pageref*{def:l1}}}\\[2pt]
+\end{longtable}}
+\end{document}
