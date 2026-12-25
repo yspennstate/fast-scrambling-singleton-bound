@@ -8,4 +8,4 @@ We construct quantum circuits of logarithmic depth, with unrestricted connectivi
 
 Paper: [fast-scrambling-singleton-bound.pdf](fast-scrambling-singleton-bound.pdf)
 
-DOI: [10.5281/zenodo.25609483](https://doi.org/10.5281/zenodo.25609483)
+DOI: [10.5281/zenodo.25629202](https://doi.org/10.5281/zenodo.25629202)
