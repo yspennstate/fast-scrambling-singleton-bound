@@ -1,0 +1,796 @@
+{
+  "labels": {
+    "def:ADB": [
+      "6",
+      "11",
+      "section*.87"
+    ],
+    "def:AP": [
+      "4.2",
+      "9",
+      "section*.73"
+    ],
+    "def:Ac": [
+      "2",
+      "4",
+      "section*.37"
+    ],
+    "def:Binv": [
+      "2",
+      "4",
+      "section*.23"
+    ],
+    "def:Bt": [
+      "9",
+      "16",
+      "section*.119"
+    ],
+    "def:C0": [
+      "3.1",
+      "5",
+      "section*.42"
+    ],
+    "def:Choi": [
+      "6",
+      "12",
+      "section*.98"
+    ],
+    "def:Delta": [
+      "4.2",
+      "9",
+      "section*.76"
+    ],
+    "def:Di": [
+      "9",
+      "16",
+      "section*.118"
+    ],
+    "def:E": [
+      "1",
+      "1",
+      "section*.5"
+    ],
+    "def:Exp": [
+      "2",
+      "4",
+      "section*.35"
+    ],
+    "def:F0": [
+      "3.1",
+      "7",
+      "section*.59"
+    ],
+    "def:F2": [
+      "2",
+      "4",
+      "section*.21"
+    ],
+    "def:FS": [
+      "3.1",
+      "6",
+      "section*.48"
+    ],
+    "def:G": [
+      "6",
+      "11",
+      "section*.88"
+    ],
+    "def:G0": [
+      "3.3",
+      "7",
+      "section*.57"
+    ],
+    "def:GL": [
+      "2.1",
+      "4",
+      "section*.29"
+    ],
+    "def:Gam": [
+      "6",
+      "12",
+      "section*.99"
+    ],
+    "def:Gev": [
+      "7",
+      "14",
+      "section*.108"
+    ],
+    "def:H2": [
+      "3.1",
+      "7",
+      "section*.60"
+    ],
+    "def:HA": [
+      "9.1",
+      "15",
+      "section*.114"
+    ],
+    "def:Hc": [
+      "9",
+      "16",
+      "section*.123"
+    ],
+    "def:J0": [
+      "6",
+      "11",
+      "section*.92"
+    ],
+    "def:Jset": [
+      "8",
+      "14",
+      "section*.112"
+    ],
+    "def:Jt": [
+      "9.1",
+      "15",
+      "section*.115"
+    ],
+    "def:Kzero": [
+      "6",
+      "12",
+      "section*.101"
+    ],
+    "def:L": [
+      "5",
+      "9",
+      "section*.81"
+    ],
+    "def:Lambda": [
+      "2",
+      "4",
+      "section*.36"
+    ],
+    "def:M": [
+      "4.2",
+      "8",
+      "section*.70"
+    ],
+    "def:M1": [
+      "8",
+      "14",
+      "section*.111"
+    ],
+    "def:Ma": [
+      "7",
+      "13",
+      "section*.106"
+    ],
+    "def:N": [
+      "2",
+      "4",
+      "section*.32"
+    ],
+    "def:Od": [
+      "7",
+      "13",
+      "section*.107"
+    ],
+    "def:Oobs": [
+      "9",
+      "16",
+      "section*.117"
+    ],
+    "def:PE": [
+      "2",
+      "4",
+      "section*.25"
+    ],
+    "def:PEres": [
+      "6",
+      "12",
+      "section*.97"
+    ],
+    "def:Pm": [
+      "2",
+      "4",
+      "section*.24"
+    ],
+    "def:Pr": [
+      "6",
+      "11",
+      "section*.96"
+    ],
+    "def:Qenc": [
+      "5",
+      "10",
+      "section*.83"
+    ],
+    "def:R": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "def:SP": [
+      "4.2",
+      "9",
+      "section*.71"
+    ],
+    "def:SXZ": [
+      "2",
+      "7",
+      "section*.58"
+    ],
+    "def:T": [
+      "2.1",
+      "4",
+      "section*.28"
+    ],
+    "def:T0": [
+      "3.1",
+      "6",
+      "section*.47"
+    ],
+    "def:T1": [
+      "9.1",
+      "15",
+      "section*.116"
+    ],
+    "def:Trtwo": [
+      "6",
+      "12",
+      "section*.100"
+    ],
+    "def:Ucirc": [
+      "1.3",
+      "2",
+      "section*.13"
+    ],
+    "def:Ul": [
+      "4.1",
+      "7",
+      "section*.63"
+    ],
+    "def:V": [
+      "1.2",
+      "2",
+      "section*.10"
+    ],
+    "def:Var": [
+      "2",
+      "4",
+      "section*.39"
+    ],
+    "def:WK": [
+      "3.2",
+      "6",
+      "section*.49"
+    ],
+    "def:Wiso": [
+      "5.1",
+      "9",
+      "section*.80"
+    ],
+    "def:Wsum": [
+      "4.1",
+      "7",
+      "section*.65"
+    ],
+    "def:XY": [
+      "3.1",
+      "6",
+      "section*.46"
+    ],
+    "def:ZP": [
+      "4.2",
+      "9",
+      "section*.75"
+    ],
+    "def:ad": [
+      "7",
+      "13",
+      "section*.105"
+    ],
+    "def:alpha": [
+      "6",
+      "11",
+      "section*.86"
+    ],
+    "def:b": [
+      "4.2",
+      "8",
+      "section*.69"
+    ],
+    "def:beta": [
+      "2.1",
+      "4",
+      "section*.27"
+    ],
+    "def:c0": [
+      "2",
+      "4",
+      "section*.40"
+    ],
+    "def:dE": [
+      "1",
+      "1",
+      "section*.6"
+    ],
+    "def:ddeg": [
+      "7",
+      "12",
+      "section*.104"
+    ],
+    "def:delta": [
+      "5",
+      "10",
+      "section*.82"
+    ],
+    "def:delta0": [
+      "2",
+      "4",
+      "section*.38"
+    ],
+    "def:dmin": [
+      "5",
+      "10",
+      "section*.84"
+    ],
+    "def:dtwo": [
+      "9",
+      "16",
+      "section*.126"
+    ],
+    "def:dzero": [
+      "3.1",
+      "6",
+      "section*.51"
+    ],
+    "def:ee": [
+      "1",
+      "3",
+      "section*.19"
+    ],
+    "def:ell": [
+      "9.2",
+      "16",
+      "section*.121"
+    ],
+    "def:eps": [
+      "1.2",
+      "2",
+      "section*.12"
+    ],
+    "def:epsone": [
+      "4.1",
+      "8",
+      "section*.67"
+    ],
+    "def:eta0": [
+      "3.3",
+      "7",
+      "section*.56"
+    ],
+    "def:f": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "def:ff": [
+      "9",
+      "16",
+      "section*.125"
+    ],
+    "def:g": [
+      "1.1",
+      "2",
+      "section*.9"
+    ],
+    "def:gamma": [
+      "5.1",
+      "9",
+      "section*.79"
+    ],
+    "def:h": [
+      "2",
+      "5",
+      "section*.41"
+    ],
+    "def:h0": [
+      "3.1",
+      "6",
+      "section*.54"
+    ],
+    "def:hone": [
+      "3",
+      "5",
+      "section*.44"
+    ],
+    "def:iota": [
+      "2",
+      "4",
+      "section*.33"
+    ],
+    "def:k": [
+      "1",
+      "1",
+      "section*.4"
+    ],
+    "def:kappa": [
+      "7",
+      "12",
+      "section*.103"
+    ],
+    "def:kp": [
+      "1.4",
+      "2",
+      "section*.16"
+    ],
+    "def:l": [
+      "2",
+      "4",
+      "section*.31"
+    ],
+    "def:l1": [
+      "9",
+      "17",
+      "section*.128"
+    ],
+    "def:lam0": [
+      "6",
+      "11",
+      "section*.95"
+    ],
+    "def:lp": [
+      "2",
+      "4",
+      "section*.34"
+    ],
+    "def:m": [
+      "4.2",
+      "9",
+      "section*.72"
+    ],
+    "def:mu": [
+      "4.2",
+      "8",
+      "section*.68"
+    ],
+    "def:n": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:nu": [
+      "8",
+      "14",
+      "section*.109"
+    ],
+    "def:omega": [
+      "4.2",
+      "9",
+      "section*.74"
+    ],
+    "def:p": [
+      "6",
+      "11",
+      "section*.94"
+    ],
+    "def:phic": [
+      "1.2",
+      "2",
+      "section*.11"
+    ],
+    "def:phiv": [
+      "4.1",
+      "7",
+      "section*.62"
+    ],
+    "def:pi": [
+      "3.1",
+      "5",
+      "section*.43"
+    ],
+    "def:piX": [
+      "3.1",
+      "6",
+      "section*.53"
+    ],
+    "def:plus": [
+      "3.1",
+      "6",
+      "section*.45"
+    ],
+    "def:psiv": [
+      "4.1",
+      "7",
+      "section*.64"
+    ],
+    "def:ptwo": [
+      "9",
+      "16",
+      "section*.127"
+    ],
+    "def:qtheta": [
+      "5",
+      "9",
+      "section*.78"
+    ],
+    "def:ra": [
+      "4.1",
+      "7",
+      "section*.61"
+    ],
+    "def:rf": [
+      "8",
+      "14",
+      "section*.110"
+    ],
+    "def:rho": [
+      "1.1",
+      "2",
+      "section*.8"
+    ],
+    "def:rhoE": [
+      "4.2",
+      "10",
+      "section*.77"
+    ],
+    "def:s": [
+      "2",
+      "4",
+      "section*.30"
+    ],
+    "def:sP": [
+      "6",
+      "11",
+      "section*.93"
+    ],
+    "def:sX": [
+      "1",
+      "3",
+      "section*.20"
+    ],
+    "def:sigout": [
+      "9",
+      "16",
+      "section*.124"
+    ],
+    "def:supp": [
+      "6.2",
+      "11",
+      "section*.91"
+    ],
+    "def:synd": [
+      "6.1",
+      "11",
+      "section*.90"
+    ],
+    "def:tau": [
+      "2.1",
+      "4",
+      "section*.26"
+    ],
+    "def:theta": [
+      "1.3",
+      "2",
+      "section*.15"
+    ],
+    "def:urot": [
+      "1.3",
+      "2",
+      "section*.14"
+    ],
+    "def:w": [
+      "5",
+      "10",
+      "section*.85"
+    ],
+    "def:wone": [
+      "3.1",
+      "6",
+      "section*.52"
+    ],
+    "def:xf": [
+      "8",
+      "15",
+      "section*.113"
+    ],
+    "def:xi": [
+      "6",
+      "11",
+      "section*.89"
+    ],
+    "def:xi0": [
+      "3.3",
+      "7",
+      "section*.55"
+    ],
+    "def:zeta": [
+      "1.1",
+      "2",
+      "section*.7"
+    ],
+    "def:zi": [
+      "3.1",
+      "6",
+      "section*.50"
+    ],
+    "def:zmom": [
+      "4.1",
+      "7",
+      "section*.66"
+    ],
+    "def:zrest": [
+      "9",
+      "16",
+      "section*.120"
+    ],
+    "sec:bounded": [
+      "7",
+      "12",
+      "section.7"
+    ],
+    "sec:cost": [
+      "8",
+      "14",
+      "section.8"
+    ],
+    "sec:cp": [
+      "6",
+      "11",
+      "section.6"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:pmd": [
+      "5",
+      "9",
+      "section.5"
+    ],
+    "sec:products": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:rank": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:spread": [
+      "2",
+      "4",
+      "section.2"
+    ],
+    "sec:time": [
+      "9",
+      "15",
+      "section.9"
+    ]
+  },
+  "pdf": "e5c763662e9ba1271931959847277a8eeb72870917b3742a0e3991fd9f4f2277",
+  "review": {
+    "items": {
+      "70:H_0^2": {
+        "reason": "square of the recovery operator which is listed with the others",
+        "row": 99
+      },
+      "70:I": {
+        "reason": "identity matrix listed among the factors of Pauli strings",
+        "row": 24
+      },
+      "70:T_0^{-\\trans}": {
+        "reason": "inverse transpose of the sparse shear which has its own row",
+        "row": 47
+      },
+      "70:X": {
+        "reason": "generic operator fed into the two channels defined beside the isometry",
+        "row": 13
+      },
+      "70:Y": {
+        "reason": "one of the Pauli matrices listed with the Pauli strings",
+        "row": 24
+      },
+      "70:Z": {
+        "reason": "one of the Pauli matrices listed with the Pauli strings",
+        "row": 24
+      },
+      "70:\\F^E": {
+        "reason": "vectors supported in a coordinate set, listed with that set",
+        "row": 49
+      },
+      "70:\\F^n": {
+        "reason": "coordinate space over the two element field listed above",
+        "row": 22
+      },
+      "70:\\bra": {
+        "reason": "standard Dirac bracket notation for vectors and their duals",
+        "row": 0
+      },
+      "70:\\epsilon^2": {
+        "reason": "square of the error of the relative estimate listed above",
+        "row": 11
+      },
+      "70:\\ket": {
+        "reason": "standard Dirac bracket notation for vectors and their duals",
+        "row": 0
+      },
+      "70:\\mathrme": {
+        "reason": "base of the natural logarithm, a standard numerical constant",
+        "row": 0
+      },
+      "70:\\mathrme^2": {
+        "reason": "square of the base of the natural logarithm, a constant",
+        "row": 0
+      },
+      "70:\\mathrm{depth}": {
+        "reason": "plain word for the number of layers of the circuit",
+        "row": 0
+      },
+      "70:\\trans": {
+        "reason": "transpose of a matrix or operator, used as for the binary map",
+        "row": 23
+      },
+      "70:c_P^2": {
+        "reason": "square of the norm bound listed with the compressed operator",
+        "row": 74
+      },
+      "70:d_E^{-1}": {
+        "reason": "reciprocal of the output dimension which has its own row",
+        "row": 6
+      },
+      "70:e^{-\\lambda_0n}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-\\lambdam}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-b_0n}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-c_0mh}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-cn}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:e^{-n}": {
+        "reason": "exponential written out in full from quantities which have their own rows",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "running index over sites or summation terms, local to each formula",
+        "row": 0
+      },
+      "70:j^2": {
+        "reason": "square of the rank loss which is listed with the subspaces",
+        "row": 50
+      },
+      "70:o": {
+        "reason": "standard little order notation for terms which tend to zero",
+        "row": 0
+      },
+      "70:p^{\\xin/2}": {
+        "reason": "power of the ratio of rotation bounds, both factors listed",
+        "row": 97
+      },
+      "70:p^{s(P)}": {
+        "reason": "power of the ratio of rotation bounds, both factors listed",
+        "row": 97
+      },
+      "70:u^\\otimesm": {
+        "reason": "tensor power of the one qubit rotation which has its own row",
+        "row": 17
+      },
+      "70:u^\\otimesn": {
+        "reason": "tensor power of the one qubit rotation which has its own row",
+        "row": 17
+      },
+      "70:z^2": {
+        "reason": "square of the tail threshold which has its own row",
+        "row": 70
+      }
+    },
+    "source": "7080466d9c2924c1424867971fc734864c447a27f97d025e1fd438fa234127ce"
+  },
+  "source": "7080466d9c2924c1424867971fc734864c447a27f97d025e1fd438fa234127ce",
+  "version": "1.0"
+}
